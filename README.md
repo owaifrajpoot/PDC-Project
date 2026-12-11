@@ -34,7 +34,7 @@ src/marketscale.cpp   single-node driver; built twice: marketscale_seq (no -fope
 src/net.hpp           portable sockets (POSIX + Winsock2) and the binary frame protocol
 src/coordinator.cpp   distributed coordinator: lease table, heartbeats, recovery, checkpoint/--resume
 src/worker.cpp        distributed worker: OpenMP kernels on leased chunks, heartbeat thread, fault injection
-Makefile, build.sh, build.ps1      builds (Linux / MSYS2 / Windows PowerShell)
+Makefile, build.sh, build.ps1      builds (Linux / MSYS2 / Windows PowerShell; run .sh files with `bash`, since copying through some drives drops the executable bit)
 tests/test_correctness.py          112 automated correctness + fault tests
 scripts/generate_sample_dataset.py Part 1 generator (copied unchanged)
 scripts/run_local_cluster.py       coordinator + N workers on one machine, with fault injection
@@ -51,7 +51,7 @@ Requirements: g++ 9 or later with OpenMP (Linux, or MSYS2/MinGW-w64 on Windows),
 `numpy` (generator) and `matplotlib` (figures only).
 
 ```bash
-./build.sh            # or: make            -> bin/marketscale_{seq,omp,coord,worker}
+bash build.sh         # or: make            -> bin/marketscale_{seq,omp,coord,worker}
 make prototype        # optional: builds the untouched Part 1 prototype as bin/part1_prototype
 ```
 On Windows with MSYS2: run `make` in the UCRT64 shell, or `powershell -ExecutionPolicy Bypass -File build.ps1`.
@@ -67,7 +67,7 @@ it on the lab PCs before the demo.
   ```bash
   python3 scripts/generate_sample_dataset.py --output data/s1m.csv    --orders 1000000 --seed 42   # 10.39M rows, 168 MB
   python3 scripts/generate_sample_dataset.py --output data/s3200k.csv --orders 3200000 --seed 42   # 33.26M rows, 563 MB
-  cluster/make_weak_datasets.sh      # 1M / 2M / 3M orders (~10M rows per node) for weak scaling
+  bash cluster/make_weak_datasets.sh      # 1M / 2M / 3M orders (~10M rows per node) for weak scaling
   ```
   Both datasets meet the "at least 10 million records" rule.
 * Parameters: s = 0.001, c = 0.20 (the Part 1 full-run values). The 100k test sample uses s = 0.005.
@@ -120,23 +120,23 @@ chunks from local disk.
 
 ```bash
 cp cluster/cluster.conf.example cluster/cluster.conf     # set COORD_HOST, hosts, DATA, THREADS=4
-cluster/deploy.sh --data                                 # Linux + ssh: copy code/data, build on each PC
-# PC1:            cluster/run_coordinator.sh 3
-# PC1, PC2, PC3:  cluster/run_worker.sh
+bash cluster/deploy.sh --data                                 # Linux + ssh: copy code/data, build on each PC
+# PC1:            bash cluster/run_coordinator.sh 3
+# PC1, PC2, PC3:  bash cluster/run_worker.sh
 ```
 Windows PCs: `cluster\run_coordinator.ps1 -Nodes 3` on PC1, then
 `cluster\run_worker.ps1 -Coord <PC1-IP>:5555` on each PC. Allow TCP port 5555 through the PC1 firewall first.
 
 **Fault demo (live):** at about 50% progress (watch the `PROGRESS pass=1 done=16/32` lines), stop
 Worker 2 with any of these:
-* `cluster/kill_worker.sh <PC2-IP>` (crash);
-* `cluster/kill_worker.sh <PC2-IP> STOP` (freeze, caught by the 3 s heartbeat timeout);
+* `bash cluster/kill_worker.sh <PC2-IP>` (crash);
+* `bash cluster/kill_worker.sh <PC2-IP> STOP` (freeze, caught by the 3 s heartbeat timeout);
 * `taskkill /F /IM marketscale_worker.exe`;
 * unplug PC2's network cable.
 
 The coordinator prints `WORKER_DEAD ... requeued chunks [...]`, and the job still finishes. Then show
 `sha256sum` of the output files against the sequential run. You can also kill the coordinator and restart it with
-`cluster/run_coordinator.sh 3 --resume`; it continues from `ckpt/`.
+`bash cluster/run_coordinator.sh 3 --resume`; it continues from `ckpt/`.
 
 **Benchmarks on the cluster.** Start workers with `--persistent` on all three PCs, then on PC1 run:
 ```bash
@@ -144,7 +144,7 @@ python3 scripts/bench_omp.py  --bin bin --data data/s1m.csv --threads 1,2,4,8 --
 python3 scripts/bench_dist.py --mode cluster --port 5555 --bin bin --strong-data data/s3200k.csv \
    --weak-data 1:data/w1.csv,2:data/w2.csv,3:data/w3.csv --nodes 1,2,3 --reps 5 --out results/lab/part3 \
    --faults cmd:1:0.5,cmd:2:0.5 --fault-cmd "ssh <PC2> pkill -9 -f marketscale_worker" \
-   --restart-cmd "ssh <PC2> 'cd ~/marketscale && nohup cluster/run_worker.sh --persistent >/dev/null 2>&1 &'"
+   --restart-cmd "ssh <PC2> 'cd ~/marketscale && nohup bash cluster/run_worker.sh --persistent >/dev/null 2>&1 &'"
 python3 scripts/analyze.py --part2 results/lab/part2 --part3 results/lab/part3 --md results/lab/RESULTS.md
 ```
 Without ssh, for example on Windows PCs, run the fault experiment by hand: start a job with

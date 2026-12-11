@@ -24,7 +24,7 @@ Examples:
   python3 scripts/bench_dist.py --mode cluster --port 5555 --bin bin --strong-data data/order_products__prior.csv \
      --weak-data 1:data/w1.csv,2:data/w2.csv,3:data/w3.csv --nodes 1,2,3 --threads 4 --reps 5 \
      --faults cmd:1:0.5,cmd:2:0.5 --fault-cmd "ssh pc2 pkill -9 -f marketscale_worker" \
-     --restart-cmd "ssh pc2 'cd ~/marketscale && nohup cluster/run_worker.sh --persistent >/dev/null 2>&1 &'"
+     --restart-cmd "ssh pc2 'cd ~/marketscale && nohup bash cluster/run_worker.sh --persistent >/dev/null 2>&1 &'"
 """
 import argparse
 import csv
