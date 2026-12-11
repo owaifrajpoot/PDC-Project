@@ -1,0 +1,4 @@
+experiment,dataset,nodes,fault,reps,threads_per_worker,total_rows,median_total_ms,seq_median_ms,speedup_vs_seq,median_pass1_wall_ms,median_pass2_wall_ms,median_worker_compute_ms_sum,median_comm_est_ms,comm_pct,median_coord_serial_ms,median_bytes_total,median_detection_latency_s,failures_detected,all_outputs_match,fault_free_median_ms,recovery_overhead_pct
+fault,s3200k.csv,3,kill:2:1:0.5,5,1,33255071,7729.8071,15697.9941,2.0308,4422.2696,3284.0704,16733.6153,21.1626,0.2738,58.0145,6778471.0,0.0025,5,True,5875.1232,31.5684
+fault,s3200k.csv,3,kill:2:2:0.5,5,1,33255071,6330.2493,15697.9941,2.4798,3540.7676,2792.1225,16934.2136,21.8589,0.3453,55.774,6950553.0,0.0031,5,True,5875.1232,7.7467
+fault,s3200k.csv,3,stop:2:1:0.5,5,1,33255071,8703.675,15697.9941,1.8036,5339.0677,3330.6086,17212.0239,22.3525,0.2568,67.4956,6778481.0,3.0822,5,True,5875.1232,48.1446

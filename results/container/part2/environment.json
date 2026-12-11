@@ -13,7 +13,7 @@
   "L3 cache": "260 MiB (1 instance)",
   "MemTotal": "16473332 kB",
   "label": "cloud-container-4vCPU",
-  "dataset": "/home/user/ms/data/s1m.csv",
+  "dataset": "data/s1m.csv",
   "support": 0.001,
   "conf": 0.2,
   "reps": 5,

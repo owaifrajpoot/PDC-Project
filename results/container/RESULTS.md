@@ -53,3 +53,31 @@ Sequential baseline median: **4813.3 ms**. All 165 runs produced output identica
 | 8 | dense | 1687.9 | 499.4 | 78.6 | 68.4 | 2.85x |
 | 8 | hash | 2669.9 | 488.8 | 1094.9 | 419.3 | 1.80x |
 
+## Part 3 — distributed results
+
+Run: cloud-container-4vCPU (single host) (local mode). single-host simulation: all workers share one machine's CPUs, memory bus and loopback network. 5 repetitions, median reported; K = 32 chunks.
+
+### Strong scaling
+
+| nodes | threads/worker | rows | median ms | speedup vs seq | speedup vs 1 node | Part 1 prediction | node efficiency | Karp-Flatt e | comm est. ms (%) | outputs exact |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 1 | 1 | 33,255,071 | 16753 | 0.94x | 1.00x | 1.00x | 100.0% | – | 69 (0.4%) | True |
+| 2 | 1 | 33,255,071 | 8456 | 1.86x | 1.98x | 1.70x | 99.1% | 0.009 | 36 (0.4%) | True |
+| 3 | 1 | 33,255,071 | 5875 | 2.67x | 2.85x | 2.23x | 95.1% | 0.026 | 24 (0.4%) | True |
+
+### Weak scaling
+
+| nodes | dataset | rows | median ms | scaled efficiency | scaled speedup | Part 1 Gustafson | outputs exact |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | s1m.csv | 10,394,077 | 5669 | 100.0% | 1.00x | 1.00x | True |
+| 2 | s2m.csv | 20,780,190 | 5508 | 102.9% | 2.06x | 1.95x | True |
+| 3 | s3m.csv | 31,179,302 | 5458 | 103.9% | 3.12x | 2.90x | True |
+
+### Fault tolerance (worker stopped mid-run)
+
+| fault | nodes | median ms with fault | fault-free median ms | recovery overhead | median detection latency s | failures detected / runs | outputs exact |
+|---|---:|---:|---:|---:|---:|---|---|
+| kill:2:1:0.5 | 3 | 7730 | 5875 | 31.6% | 0.002 | 5/5 | True |
+| kill:2:2:0.5 | 3 | 6330 | 5875 | 7.7% | 0.003 | 5/5 | True |
+| stop:2:1:0.5 | 3 | 8704 | 5875 | 48.1% | 3.082 | 5/5 | True |
+

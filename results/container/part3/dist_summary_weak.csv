@@ -1,0 +1,4 @@
+experiment,dataset,nodes,fault,reps,threads_per_worker,total_rows,median_total_ms,seq_median_ms,speedup_vs_seq,median_pass1_wall_ms,median_pass2_wall_ms,median_worker_compute_ms_sum,median_comm_est_ms,comm_pct,median_coord_serial_ms,median_bytes_total,median_detection_latency_s,failures_detected,all_outputs_match,scaled_efficiency,scaled_speedup,part1_gustafson_pred
+weak,s1m.csv,1,,5,1,10394077,5669.3443,5189.3171,0.9153,3507.6352,2131.5396,5540.5831,65.6078,1.1572,62.7354,7419334.0,,0,True,1.0,1.0,1.0
+weak,s2m.csv,2,,5,1,20780190,5507.8546,9949.8714,1.8065,3361.4088,2078.7557,10658.6376,34.2425,0.6217,61.4087,7019372.0,,0,True,1.0293,2.0586,1.95
+weak,s3m.csv,3,,5,1,31179302,5457.6308,14731.138,2.6992,3387.7512,2063.3674,15662.2484,24.4294,0.4476,61.5676,6982482.0,,0,True,1.0388,3.1164,2.9

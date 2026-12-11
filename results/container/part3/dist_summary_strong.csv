@@ -1,0 +1,4 @@
+experiment,dataset,nodes,fault,reps,threads_per_worker,total_rows,median_total_ms,seq_median_ms,speedup_vs_seq,median_pass1_wall_ms,median_pass2_wall_ms,median_worker_compute_ms_sum,median_comm_est_ms,comm_pct,median_coord_serial_ms,median_bytes_total,median_detection_latency_s,failures_detected,all_outputs_match,speedup_vs_1node,node_efficiency,karp_flatt_nodes,part1_pred_speedup_vs_1node
+strong,s3200k.csv,1,,5,1,33255071,16753.115,15697.9941,0.937,10485.1518,6243.518,16617.5257,69.1266,0.4126,60.5409,6606273.0,,0,True,1.0,1.0,,1.0
+strong,s3200k.csv,2,,5,1,33255071,8455.5254,15697.9941,1.8565,5294.4843,3157.053,16497.9968,35.8447,0.4239,60.205,6778398.0,,0,True,1.9813,0.9907,0.0094,1.7
+strong,s3200k.csv,3,,5,1,33255071,5875.1232,15697.9941,2.6719,3635.5815,2218.2695,16763.9378,24.1404,0.4109,62.9468,6950518.0,,0,True,2.8515,0.9505,0.026,2.23
