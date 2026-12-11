@@ -1,0 +1,13 @@
+# MarketScale lab cluster configuration (copy to cluster/cluster.conf and edit).
+# Option A from Part 1: PC1 = coordinator + worker 1, PC2 = worker 2, PC3 = worker 3.
+COORD_HOST=192.168.1.101      # LAN IP of PC1 (the coordinator)
+COORD_PORT=5555
+WORKER_HOSTS="192.168.1.101 192.168.1.102 192.168.1.103"   # used by deploy.sh / ssh helpers
+SSH_USER=student
+REMOTE_DIR=~/marketscale       # project folder on every PC (same path everywhere)
+DATA=data/order_products__prior.csv   # identical copy on every PC (relative to REMOTE_DIR)
+SUPPORT=0.001
+CONF=0.20
+CHUNKS=32
+THREADS=4                      # OpenMP threads per worker (Part 1: 4 per node)
+HB_TIMEOUT=3.0

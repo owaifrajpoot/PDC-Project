@@ -1,0 +1,26 @@
+{
+  "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "logical_cpus": 4,
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "CPU(s)": "4",
+  "Model name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "Thread(s) per core": "1",
+  "Core(s) per socket": "4",
+  "Socket(s)": "1",
+  "Hypervisor vendor": "KVM",
+  "L2 cache": "8 MiB (4 instances)",
+  "L3 cache": "260 MiB (1 instance)",
+  "MemTotal": "16473332 kB",
+  "label": "cloud-container-4vCPU",
+  "dataset": "/home/user/ms/data/s1m.csv",
+  "support": 0.001,
+  "conf": 0.2,
+  "reps": 5,
+  "started": "2026-12-11 18:02:19",
+  "reference_sha256": {
+    "itemsets": "e06d5ec892b62b2ca4cd26b7e52e68cf8c0148f525ff334cb65fae387eba029e",
+    "rules": "ed8e263d2baebe288bdf176a05229fdf31a4c57e79fc9b358fb2e862615447eb"
+  },
+  "finished": "2026-12-11 18:10:31"
+}

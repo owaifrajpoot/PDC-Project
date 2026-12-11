@@ -10,6 +10,7 @@ Fault injection (--fault):
   kill:W:P:F    SIGKILL worker W when pass P reaches fraction F of its chunks (crash-stop)
   stop:W:P:F    SIGSTOP worker W at that point (frozen machine: only heartbeat timeout detects it)
   coord:P:F     SIGKILL the coordinator at that point, then restart it with --resume
+  cmd:P:F       run --fault-cmd at that point (cluster mode, e.g. "ssh pc2 pkill -9 marketscale_worker")
 
 Example:
   python3 scripts/run_local_cluster.py --bin bin --input data/s1m.csv --support 0.001 --conf 0.2 \
@@ -51,12 +52,16 @@ def exe(bin_dir, name):
 
 
 def run_cluster(bin_dir, input_path, support, conf, workers=3, threads=1, chunks=32, fault=None,
-                workdir=None, hb_timeout=3.0, timeout_s=900, quiet=True):
+                workdir=None, hb_timeout=3.0, timeout_s=900, quiet=True, external=False, port=None,
+                fault_cmd=None):
+    """external=True: do not spawn workers; persistent workers on other machines
+    (cluster/run_worker.sh --persistent) connect to `port`. A fault "cmd:P:F" then
+    runs the shell command `fault_cmd` (e.g. ssh node2 pkill -9 marketscale_worker)."""
     workdir = workdir or tempfile.mkdtemp(prefix="ms_cluster_")
     os.makedirs(workdir, exist_ok=True)
     ckpt = os.path.join(workdir, "ckpt")
     os.makedirs(ckpt, exist_ok=True)
-    port = free_port()
+    port = port or free_port()
     out_prefix = os.path.join(workdir, "dist")
     stats_path = os.path.join(workdir, "stats.json")
     coord_cmd = [exe(bin_dir, "marketscale_coord"), "--input", input_path, "--support", str(support),
@@ -72,6 +77,10 @@ def run_cluster(bin_dir, input_path, support, conf, workers=3, threads=1, chunks
             fk = {"kind": parts[0], "worker": int(parts[1]), "pass": int(parts[2]), "frac": float(parts[3])}
         elif parts[0] == "coord":
             fk = {"kind": "coord", "pass": int(parts[1]), "frac": float(parts[2])}
+        elif parts[0] == "cmd":
+            if not fault_cmd:
+                raise ValueError("fault cmd:P:F needs fault_cmd")
+            fk = {"kind": "cmd", "pass": int(parts[1]), "frac": float(parts[2])}
         else:
             raise ValueError("bad --fault " + fault)
 
@@ -86,7 +95,7 @@ def run_cluster(bin_dir, input_path, support, conf, workers=3, threads=1, chunks
     coord = start_coord()
     time.sleep(0.2)
     wprocs = []
-    for i in range(workers):
+    for i in range(0 if external else workers):
         wl = open(os.path.join(workdir, f"worker{i + 1}.log"), "w")
         wprocs.append(subprocess.Popen([exe(bin_dir, "marketscale_worker"), "--coord", f"127.0.0.1:{port}",
                                         "--input", input_path, "--threads", str(threads), "--name", f"w{i + 1}",
@@ -121,6 +130,9 @@ def run_cluster(bin_dir, input_path, support, conf, workers=3, threads=1, chunks
                     if fk["kind"] == "coord":
                         coord.kill()
                         info["events"].append(("coord_killed", now))
+                    elif fk["kind"] == "cmd":
+                        subprocess.Popen(fault_cmd, shell=True)
+                        info["events"].append(("worker_cmd_kill", now))
                     else:
                         wp = wprocs[fk["worker"] - 1]
                         sig = signal.SIGKILL if fk["kind"] == "kill" else signal.SIGSTOP
@@ -173,8 +185,12 @@ def main():
     ap.add_argument("--chunks", type=int, default=32)
     ap.add_argument("--fault", default=None)
     ap.add_argument("--workdir", default=None)
+    ap.add_argument("--external", action="store_true", help="workers run on other machines (persistent mode)")
+    ap.add_argument("--port", type=int, default=None)
+    ap.add_argument("--fault-cmd", default=None, help="shell command run for --fault cmd:P:F")
     a = ap.parse_args()
-    info = run_cluster(a.bin, a.input, a.support, a.conf, a.workers, a.threads, a.chunks, a.fault, a.workdir)
+    info = run_cluster(a.bin, a.input, a.support, a.conf, a.workers, a.threads, a.chunks, a.fault, a.workdir,
+                       external=a.external, port=a.port, fault_cmd=a.fault_cmd)
     s = info["stats"]
     print(json.dumps({k: info[k] for k in ("workdir", "fault", "events", "driver_wall_s", "detection_latency_s",
                                            "itemsets_sha256", "rules_sha256")}, indent=2))
