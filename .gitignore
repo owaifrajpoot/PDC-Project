@@ -1,0 +1,7 @@
+bin/
+build/
+data/*.csv
+*.o
+*.exe
+__pycache__/
+/tmp/
