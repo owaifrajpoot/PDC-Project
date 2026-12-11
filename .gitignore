@@ -5,3 +5,7 @@ data/*.csv
 *.exe
 __pycache__/
 /tmp/
+out_*
+ckpt/
+results/runs/
+results/correctness_report.json

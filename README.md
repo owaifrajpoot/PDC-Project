@@ -11,9 +11,32 @@ coordinator/worker** protocol across PCs. This is Design B, the design selected 
 | Muhammad Rayyan Javed | 233532 | SON architecture, lease manager, fault tolerance, report (group leader) |
 | Danish Butt | 233606 | Dataset verification, oracle tests, TCP framing, fault-injection tests |
 
-This folder sits next to the Part 1 material (`../CCP_Part1_233532_233586_233606/`), which is
-**unchanged**. The Part 1 prototype is compiled as-is by `make prototype` and used as a reference in
-the tests.
+* **Part 1 (design):** everything is in [`part1/`](part1/). That folder holds:
+  * the design report, `MarketScale_Part1_Formatted_v2.pdf`
+  * the sequential prototype
+  * the dataset generator
+  * the diagrams and the profiling evidence
+  * the submitted ZIP, in `part1/submission/`
+
+  The Part 1 files are kept exactly as they were submitted. The tests compile the Part 1 prototype
+  unchanged (`make prototype`) and use it as a reference.
+* **Parts 2 and 3 (implementation):** the rest of this repository.
+* **Viva and team study guide:** [`VIVA_GUIDE.md`](VIVA_GUIDE.md). It is a plain-language explanation of the whole project.
+
+## Quick start: run it in 5 commands (Linux, or the MSYS2 shell on Windows)
+
+```bash
+git clone https://github.com/owaifrajpoot/PDC-Project.git && cd PDC-Project
+bash build.sh                                                     # compiles bin/marketscale_{seq,omp,coord,worker}
+pip install numpy matplotlib                                      # only needed by the Python scripts
+python3 scripts/generate_sample_dataset.py --output data/s1m.csv --orders 1000000 --seed 42   # 10.4M rows
+bin/marketscale_seq data/s1m.csv 0.001 0.2 --out out_seq                     # sequential baseline
+bin/marketscale_omp data/s1m.csv 0.001 0.2 --threads 4 --out out_omp         # OpenMP, 4 threads
+python3 scripts/run_local_cluster.py --input data/s1m.csv --workers 3 --fault kill:2:1:0.5   # 3 workers, one killed at 50%
+make test                                                         # 112 correctness and fault tests
+```
+To compare the outputs, run `sha256sum out_seq_* out_omp_*`. The files are identical. The datasets
+are not stored in Git because they are too large; the generator above recreates them.
 
 > **Where the numbers come from.** Every number in `results/container/` was measured on one cloud
 > container: 4 vCPUs (KVM, Intel Xeon @ 2.10 GHz) with 16 GB RAM. The "distributed" runs there are
@@ -42,6 +65,8 @@ scripts/bench_omp.py               Part 2 benchmark -> omp_raw.csv
 scripts/bench_dist.py              Part 3 benchmark (local or real cluster) -> dist_raw.csv
 scripts/analyze.py                 medians, speedup, efficiency, Karp-Flatt, Part 1 comparison, figures
 cluster/                           lab scripts: config, deploy, run coordinator/worker (bash + PowerShell), kill a worker
+part1/                             Part 1 design report, prototype, generator, diagrams, evidence (unchanged)
+VIVA_GUIDE.md                      plain-language explanation and viva Q&A
 results/container/                 raw CSVs, summaries, figures and RESULTS.md measured in the container
 ```
 
@@ -61,7 +86,7 @@ it on the lab PCs before the demo.
 ## 3. Dataset
 
 * **Real data (preferred for the final runs):** Instacart `order_products__prior.csv`, 32,434,489 rows. Download steps are in
-  `../CCP_Part1_.../CS426_New_Project_Dataset_Instructions/`. The file must be sorted by `order_id`
+  `part1/CS426_New_Project_Dataset_Instructions/`. The file must be sorted by `order_id`
   (Part 1 assumption A1). The programs count every place where `order_id` goes down and print a warning if they find any.
 * **Generated data (used here):** `scripts/generate_sample_dataset.py` is the Part 1 generator and is unchanged.
   ```bash
@@ -236,7 +261,7 @@ Full tables: `results/container/RESULTS.md`. Figures: `results/container/part2/*
   the 4-page progress report: Times New Roman 12 pt, title page listing all members.
 * **Part 3 (due 21 Dec):** do the 3-PC runs (§6), the strong and weak scaling, and the live fault demo. Optionally use the real
   Instacart file. Then write the final report (≤ 12 pages), the contribution statement and the viva preparation.
-* Keep committing to Git. This folder is already a Git repository with history, and you can push it to the group's GitHub.
+* Keep committing to Git. The history is on GitHub at `owaifrajpoot/PDC-Project`, and teammates can be added as collaborators.
 
 ## 10. Limitations
 

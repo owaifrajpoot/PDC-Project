@@ -10,7 +10,7 @@ else
   EXE    :=
   NETLIB := -pthread
 endif
-PROTO    := ../CCP_Part1_233532_233586_233606/CS426_New_Project_Prototype/marketscale_seq.cpp
+PROTO    := part1/CS426_New_Project_Prototype/marketscale_seq.cpp
 HDRS     := src/son_core.hpp src/net.hpp
 
 all: bin/marketscale_seq$(EXE) bin/marketscale_omp$(EXE) bin/marketscale_coord$(EXE) bin/marketscale_worker$(EXE)

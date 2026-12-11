@@ -1,0 +1,49 @@
+{
+  "tests": [
+    {
+      "test_name": "GroundTruth_vs_Oracle_P1",
+      "partitions": 1,
+      "expected_F1": 5,
+      "expected_F2": 6,
+      "expected_F3": 1,
+      "expected_rules": 11,
+      "match_itemsets_exact": true,
+      "match_rules_exact": true,
+      "passed": true
+    },
+    {
+      "test_name": "GroundTruth_vs_Oracle_P3",
+      "partitions": 3,
+      "expected_F1": 5,
+      "expected_F2": 6,
+      "expected_F3": 1,
+      "expected_rules": 11,
+      "match_itemsets_exact": true,
+      "match_rules_exact": true,
+      "passed": true
+    },
+    {
+      "test_name": "GroundTruth_vs_Oracle_P6",
+      "partitions": 6,
+      "expected_F1": 5,
+      "expected_F2": 6,
+      "expected_F3": 1,
+      "expected_rules": 11,
+      "match_itemsets_exact": true,
+      "match_rules_exact": true,
+      "passed": true
+    },
+    {
+      "test_name": "GroundTruth_vs_Oracle_P8",
+      "partitions": 8,
+      "expected_F1": 5,
+      "expected_F2": 6,
+      "expected_F3": 1,
+      "expected_rules": 11,
+      "match_itemsets_exact": true,
+      "match_rules_exact": true,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

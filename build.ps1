@@ -8,6 +8,6 @@ $f = "-O3","-std=c++17","-Wall"
 & g++ @f -fopenmp src/marketscale.cpp -o bin/marketscale_omp.exe
 & g++ @f -fopenmp src/coordinator.cpp -o bin/marketscale_coord.exe -lws2_32
 & g++ @f -fopenmp src/worker.cpp -o bin/marketscale_worker.exe -lws2_32
-$proto = "..\CCP_Part1_233532_233586_233606\CS426_New_Project_Prototype\marketscale_seq.cpp"
+$proto = "part1\CS426_New_Project_Prototype\marketscale_seq.cpp"
 if (Test-Path $proto) { & g++ -O3 -std=c++17 $proto -lpsapi -o bin/part1_prototype.exe }
 Get-ChildItem bin
