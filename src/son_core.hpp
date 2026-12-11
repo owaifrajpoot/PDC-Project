@@ -144,6 +144,7 @@ struct Baskets {
     std::vector<uint64_t> off{0};
     std::vector<int32_t> items;
     uint64_t rows = 0;  // CSV data rows consumed
+    uint64_t order_regressions = 0;  // times order_id went down (input not sorted by order_id)
     size_t size() const { return off.size() - 1; }
     const int32_t* begin(size_t i) const { return items.data() + off[i]; }
     size_t len(size_t i) const { return static_cast<size_t>(off[i + 1] - off[i]); }
@@ -152,6 +153,7 @@ struct Baskets {
         items.insert(items.end(), o.items.begin(), o.items.end());
         for (size_t i = 1; i < o.off.size(); ++i) off.push_back(base + o.off[i]);
         rows += o.rows;
+        order_regressions += o.order_regressions;
     }
 };
 
@@ -190,7 +192,7 @@ inline void parse_buffer(const char* buf, size_t len, Baskets& out) {
         if (parse_two_ints(p, le, oid, pid)) {
             ++out.rows;
             if (!open || oid != cur) {
-                if (open) close_basket();
+                if (open) { close_basket(); if (oid < cur) ++out.order_regressions; }
                 start = out.items.size();
                 cur = oid;
                 open = true;

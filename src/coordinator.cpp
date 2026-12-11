@@ -21,7 +21,7 @@
 //
 // Usage:
 //   marketscale_coord --input FILE --support S --conf C [--port 5555] [--chunks 32]
-//        [--min-workers 3] [--hb-timeout 3.0] [--out PREFIX] [--stats stats.json]
+//        [--min-workers 3] [--max-workers 0=unlimited] [--hb-timeout 3.0] [--out PREFIX] [--stats stats.json]
 //        [--events events.csv] [--checkpoint DIR] [--resume] [--max-idle-wait 120]
 #include <map>
 #include <set>
@@ -71,7 +71,7 @@ std::string jesc(const std::string& s) {
 int main(int argc, char** argv) {
     std::string input, out = "marketscale_dist", stats_path, events_path, ckpt_dir;
     double s = -1, conf = -1, hb_timeout = 3.0, max_idle_wait = 120;
-    int port = 5555, K = 32, min_workers = 3;
+    int port = 5555, K = 32, min_workers = 3, max_workers = 0;
     bool resume = false;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -85,6 +85,7 @@ int main(int argc, char** argv) {
         else if (a == "--port") port = std::atoi(next().c_str());
         else if (a == "--chunks") K = std::max(1, std::atoi(next().c_str()));
         else if (a == "--min-workers") min_workers = std::max(1, std::atoi(next().c_str()));
+        else if (a == "--max-workers") max_workers = std::max(0, std::atoi(next().c_str()));
         else if (a == "--hb-timeout") hb_timeout = std::atof(next().c_str());
         else if (a == "--out") out = next();
         else if (a == "--stats") stats_path = next();
@@ -95,7 +96,7 @@ int main(int argc, char** argv) {
         else { std::cerr << "unknown argument " << a << "\n"; return 1; }
     }
     if (input.empty() || s <= 0 || conf < 0) {
-        std::cerr << "Usage: " << argv[0] << " --input FILE --support S --conf C [--port 5555] [--chunks 32] [--min-workers 3]\n"
+        std::cerr << "Usage: " << argv[0] << " --input FILE --support S --conf C [--port 5555] [--chunks 32] [--min-workers 3] [--max-workers N]\n"
                      "       [--hb-timeout 3.0] [--out PREFIX] [--stats FILE] [--events FILE] [--checkpoint DIR] [--resume]\n";
         return 1;
     }
@@ -373,6 +374,13 @@ int main(int argc, char** argv) {
                             Reader r(pl);
                             c.name = r.str(); c.threads = static_cast<int>(r.u32());
                             uint64_t wsize = r.u64();
+                            int ready_now = 0;
+                            for (auto& o : conns) if (o.alive && o.ready) ++ready_now;
+                            if (max_workers > 0 && ready_now >= max_workers) {  // job already has enough workers
+                                send_frame(c.s, MSG_SHUTDOWN, {1});
+                                close_sock(c.s); c.s = BAD_SOCK; c.alive = false;
+                                break;
+                            }
                             c.wid = next_wid++;
                             Writer w; w.u32(static_cast<uint32_t>(c.wid)); w.f64(s); w.u64(fsize);
                             if (!send_or_kill(c, MSG_CONFIG, w.b)) break;
@@ -445,7 +453,7 @@ int main(int argc, char** argv) {
         FinalStats fs = finalize_and_write(C, gcounts, N, s, conf, out);
         finalize_ms = ms_between(f0, Clock::now());
         const auto t_end = Clock::now();
-        for (auto& c : conns) if (c.alive) { send_frame(c.s, MSG_SHUTDOWN, {}); close_sock(c.s); }
+        for (auto& c : conns) if (c.alive) { send_frame(c.s, MSG_SHUTDOWN, {0}); close_sock(c.s); }
         close_sock(ls);
 
         // ------------------------------------------------------------- report

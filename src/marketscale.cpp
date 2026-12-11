@@ -78,6 +78,9 @@ int main(int argc, char** argv) {
             for (auto& p : parts) { B.append(p); Baskets().items.swap(p.items); }
         }
         const uint64_t N = B.size();
+        if (B.order_regressions > 0)
+            std::cerr << "warning: order_id decreased " << B.order_regressions
+                      << " times; input is not sorted by order_id, so an order may be split (Part 1 assumption A1)\n";
         auto t_ingest = Clock::now();
 
         // ---------------- Stage 2: SON Pass 1 over P basket partitions (+ union)
@@ -122,6 +125,7 @@ int main(int argc, char** argv) {
                   << "  \"ingest_chunks\": " << ingest_k << ",\n"
                   << "  \"total_rows\": " << B.rows << ",\n"
                   << "  \"total_baskets\": " << N << ",\n"
+                  << "  \"order_id_regressions\": " << B.order_regressions << ",\n"
                   << "  \"min_support_ratio\": " << s << ",\n"
                   << "  \"global_min_support_count\": " << global_threshold(s, N) << ",\n"
                   << "  \"min_confidence\": " << conf << ",\n"

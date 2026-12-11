@@ -1,0 +1,951 @@
+{
+  "all_passed": true,
+  "n_tests": 112,
+  "n_failed": 0,
+  "duration_s": 18.5,
+  "dataset": "data/s100k.csv",
+  "support": 0.005,
+  "conf": 0.2,
+  "reference_sha256": {
+    "itemsets": "7775e3b5ad6e190d0d07fc40b79ff125c9d27f6ec39db0fc587870fd434cc6e6",
+    "rules": "f15039f9bb226127400ae9eb340ca8ea37277e18de31ecac8282390b8d96654f"
+  },
+  "baseline_counts": {
+    "total_rows": 1038503,
+    "total_baskets": 100000,
+    "frequent_k1": 186,
+    "frequent_k2": 697,
+    "frequent_k3": 1020,
+    "association_rules": 2547
+  },
+  "tests": [
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | seq",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | seq",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | seq",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=1 static",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=1 dynamic",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=1 guided",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=2 static",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=2 dynamic",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=2 guided",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 static",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 dynamic",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 guided",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=8 static",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=8 dynamic",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=8 guided",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 p2mode=interleaved",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 p2mode=atomic",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 l2=hash",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | omp T=4 dynamic,1 P=5",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | distributed 3 workers K=1",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | distributed 3 workers K=5",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "Part1 ground truth s=0.25 | distributed 3 workers K=32",
+      "passed": true,
+      "F1": 5,
+      "F2": 6,
+      "F3": 1,
+      "rules": 11
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | seq",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | seq",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | seq",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=1 static",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=1 dynamic",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=1 guided",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=2 static",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=2 dynamic",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=2 guided",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 static",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 dynamic",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 guided",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=8 static",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=8 dynamic",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=8 guided",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 p2mode=interleaved",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 p2mode=atomic",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 l2=hash",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | omp T=4 dynamic,1 P=5",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | distributed 3 workers K=1",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | distributed 3 workers K=5",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#0 n=400 s=0.05 | distributed 3 workers K=32",
+      "passed": true,
+      "F1": 10,
+      "F2": 23,
+      "F3": 16,
+      "rules": 58
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | seq",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | seq",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | seq",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=1 static",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=1 dynamic",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=1 guided",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=2 static",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=2 dynamic",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=2 guided",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 static",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 dynamic",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 guided",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=8 static",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=8 dynamic",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=8 guided",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 p2mode=interleaved",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 p2mode=atomic",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 l2=hash",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | omp T=4 dynamic,1 P=5",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | distributed 3 workers K=1",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | distributed 3 workers K=5",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#1 n=1500 s=0.02 | distributed 3 workers K=32",
+      "passed": true,
+      "F1": 16,
+      "F2": 38,
+      "F3": 30,
+      "rules": 96
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | seq",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | seq",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | seq",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=1 static",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=1 dynamic",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=1 guided",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=2 static",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=2 dynamic",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=2 guided",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 static",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 dynamic",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 guided",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=8 static",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=8 dynamic",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=8 guided",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 p2mode=interleaved",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 p2mode=atomic",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 l2=hash",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | omp T=4 dynamic,1 P=5",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | distributed 3 workers K=1",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | distributed 3 workers K=5",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "A-oracle",
+      "test": "random#2 n=900 s=0.1 | distributed 3 workers K=32",
+      "passed": true,
+      "F1": 7,
+      "F2": 10,
+      "F3": 3,
+      "rules": 20
+    },
+    {
+      "group": "C-edge",
+      "test": "header only (seq, omp, distributed K=8 > orders)",
+      "passed": true
+    },
+    {
+      "group": "C-edge",
+      "test": "single order (seq, omp, distributed K=8 > orders)",
+      "passed": true
+    },
+    {
+      "group": "C-edge",
+      "test": "CRLF line endings (seq, omp, distributed K=8 > orders)",
+      "passed": true
+    },
+    {
+      "group": "C-edge",
+      "test": "malformed rows skipped (seq, omp, distributed K=8 > orders)",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "Part 1 prototype (unchanged) == new sequential baseline",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=1 static == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=1 dynamic == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=1 guided == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=2 static == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=2 dynamic == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=2 guided == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=4 static == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=4 dynamic == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=4 guided == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=8 static == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=8 dynamic == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "omp T=8 guided == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "distributed 1 worker(s) == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "distributed 2 worker(s) == sequential",
+      "passed": true
+    },
+    {
+      "group": "B-equivalence",
+      "test": "distributed 3 worker(s) == sequential",
+      "passed": true
+    },
+    {
+      "group": "D-fault",
+      "test": "SIGKILL worker 2 at 50% of Pass 1",
+      "passed": true,
+      "detection_latency_s": 0.000391131000014866,
+      "failures": 1,
+      "leases_reassigned": 1,
+      "output_identical": true
+    },
+    {
+      "group": "D-fault",
+      "test": "SIGKILL worker 2 at 50% of Pass 2",
+      "passed": true,
+      "detection_latency_s": 0.000506064999967748,
+      "failures": 1,
+      "leases_reassigned": 1,
+      "output_identical": true
+    },
+    {
+      "group": "D-fault",
+      "test": "SIGSTOP (freeze) worker 2 at 50% of Pass 1 -> heartbeat timeout",
+      "passed": true,
+      "detection_latency_s": 3.052736219000053,
+      "failures": 1,
+      "leases_reassigned": 1,
+      "output_identical": true
+    },
+    {
+      "group": "D-fault",
+      "test": "SIGKILL coordinator at 50% of Pass 2 -> restart with --resume",
+      "passed": true,
+      "detection_latency_s": null,
+      "failures": 0,
+      "leases_reassigned": 0,
+      "output_identical": true
+    }
+  ]
+}
